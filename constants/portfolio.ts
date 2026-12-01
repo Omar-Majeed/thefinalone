@@ -5,14 +5,14 @@
  * business (five NSW, one QLD). No fabricated companies, no invented metrics.
  * Categories are multi-tag so a single project can populate more than one
  * capability filter — e.g. Tyre Express is both a Web Development build and
- * an Agentic AI engagement.
+ * an AI & Automation engagement.
  */
 
 export const PORTFOLIO_CATEGORIES = [
   "All",
   "Web Development",
-  "Mobile Apps",
-  "Agentic AI",
+  "Mobile Web Apps",
+  "AI & Automation",
   "SEO & Marketing",
   "UI/UX Design",
   "E-Commerce",
@@ -38,15 +38,21 @@ export type PortfolioProject = {
    */
   categories: PortfolioCategory[];
   /** Broad service type — one of the four labels shown on the card. */
-  serviceType: "Website" | "Mobile App" | "E-commerce" | "Landing Page";
+  serviceType: "Website" | "Mobile Web App" | "E-commerce" | "Landing Page";
   /** Year we shipped it. */
   year: string;
   /** One-sentence teaser used on the portfolio grid card. */
   shortDescription: string;
-  /** Two-to-three sentence summary used on the detail page hero. */
-  longDescription: string;
+  /** What the business needed, in one sentence. */
+  need: string;
+  /** What we delivered, in one sentence. */
+  built: string;
+  /** Three steps a customer or the business goes through. */
+  howItWorks: { title: string; detail: string }[];
   /** Three-to-five real, buildable features that shipped. */
   keyFeatures: string[];
+  /** Three shipped features, shown on project cards and in Client Success. */
+  highlights: { title: string; detail: string }[];
   /** Stack we used to ship it. */
   techStack: string[];
   /** Single hero screenshot per project. */
@@ -78,15 +84,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     serviceType: "E-commerce",
     year: "2025",
     shortDescription:
-      "Editorial dessert brand for a Lebanese sweets shop on the Hume Highway, with online ordering and a catering funnel.",
-    longDescription:
-      "Deep forest-green and warm gold visual identity, arched hero photography, integrated online ordering, catering & events enquiry, and a photography gallery. Built to convert Bass Hill's sweet-tooth traffic into online orders instead of drop-ins alone — while giving the brand the editorial feel of a specialty patisserie, not a takeaway.",
+      "A warm, elegant website for a Lebanese sweets shop, with online ordering and an enquiry form for large orders.",
+    need:
+      "Show off the sweets properly online, and give people an easy way to order or ask about catering.",
+    built:
+      "A green and gold website with a full menu, online ordering, and an enquiry form for catering and events.",
+    howItWorks: [
+      { title: "Browse the menu", detail: "Customers see each sweet with its photo, size and price." },
+      { title: "Order or enquire", detail: "Everyday orders go through online. Larger ones start with a short enquiry." },
+      { title: "Find the shop", detail: "Directions, opening hours and the phone number are always easy to reach." },
+    ],
     keyFeatures: [
-      "Deep forest-green + gold editorial visual identity",
-      "Integrated online ordering with catalogue imagery",
-      "Catering & events enquiry funnel with date + guest count",
-      "Photography gallery tuned for social + Google Images discovery",
-      "Directions + trading-hours block for foot-traffic follow-through",
+      "Green and gold design inspired by the shop's sweets",
+      "Online ordering with product photos",
+      "Catering and events enquiry with date and guest count",
+      "Photo gallery",
+      "Directions and opening hours",
+    ],
+    highlights: [
+      { title: "Online ordering", detail: "menu browsing with a cart" },
+      { title: "Event enquiries", detail: "occasion, date and guest count" },
+      { title: "Local search setup", detail: "shop details and opening hours for Google" },
     ],
     techStack: ["Next.js", "Tailwind CSS"],
     screenshot: {
@@ -104,19 +122,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     productName: "Tyre Express + AI Booking Agent",
     industry: "Auto Service",
     location: "South Granville, NSW",
-    categories: ["Agentic AI", "Web Development", "E-Commerce", "UI/UX Design"],
+    categories: ["AI & Automation", "Web Development", "E-Commerce", "UI/UX Design"],
     serviceType: "Website",
     year: "2025",
     shortDescription:
-      "Tyre & wheel-alignment workshop with a search-by-size storefront and an internal AI agent that auto-assigns bookings to free technicians.",
-    longDescription:
-      "Customer-facing product catalogue with a search-by-tyre-size flow, quote request, sticky CALL CTA, and a real Google-reviews trust strip. Behind the scenes, an AI booking agent ingests every appointment request, checks live technician availability, and auto-assigns the next-free worker — so front-desk staff never manually route bookings and no request goes uncovered.",
+      "An online tyre store with search by size, plus an AI agent that assigns bookings to available technicians.",
+    need:
+      "Help customers find the right tyres and book a workshop visit, with less manual coordination behind the counter.",
+    built:
+      "A search-by-size storefront and an AI booking workflow that checks technician availability and assigns appointments.",
+    howItWorks: [
+      { title: "Booking request", detail: "A customer picks a workshop service and asks for a time." },
+      { title: "Check availability", detail: "The AI agent looks at which technicians are free." },
+      { title: "Assign technician", detail: "The job goes to the next available technician, without front-desk routing." },
+    ],
     keyFeatures: [
-      "Search-by-tyre-size storefront with car → tyre catalogue",
-      "AI booking agent — ingests requests, checks technician availability, auto-assigns",
-      "Quote request funnel with vehicle detail capture",
-      "Sticky CALL CTA persistent across every breakpoint",
-      "Live Google reviews strip for local trust",
+      "Tyre search by size, with a full catalogue",
+      "AI booking agent that checks availability and assigns jobs",
+      "Quote requests that capture vehicle details",
+      "Call button that stays in reach on every screen",
+      "Google reviews shown on the site",
+    ],
+    highlights: [
+      { title: "Tyre finder", detail: "search by size, then cart and checkout" },
+      { title: "Online booking", detail: "appointments for workshop services" },
+      { title: "AI booking agent", detail: "assigns jobs to free technicians" },
     ],
     techStack: ["Next.js", "Tailwind CSS", "LLM Agent", "PostgreSQL"],
     screenshot: {
@@ -138,15 +168,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     serviceType: "Website",
     year: "2025",
     shortDescription:
-      "Editorial-luxury site for Sydney's authorised Islamic Nikah & legal marriage celebrant.",
-    longDescription:
-      "Warm serif brand identity, mosque-silhouette hero, and clearly explained services help Google disambiguate the specific 'Islamic Nikah Sydney' intent and route the right couples straight to a booking enquiry. Every content block is written to answer a pre-hire question so browsers don't need to leave.",
+      "An elegant website for a Sydney celebrant who conducts Islamic Nikah and legal marriage ceremonies.",
+    need:
+      "Help couples understand the religious and legal steps, and feel confident getting in touch.",
+    built:
+      "A warm cream and gold website with a page for each ceremony and paperwork need, and a simple way to enquire.",
+    howItWorks: [
+      { title: "Find the right page", detail: "Each ceremony or paperwork need has its own clear page." },
+      { title: "Understand the steps", detail: "The page explains what is involved before and on the day." },
+      { title: "Get in touch", detail: "Couples enquire with their date and venue, or use WhatsApp or phone." },
+    ],
     keyFeatures: [
-      "Editorial serif typography + warm cream/gold palette",
-      "Structured content targeting 'Islamic Nikah Sydney' search intent",
-      "Booking enquiry flow with celebrant availability capture",
-      "Trust-forward layout surfacing real celebrant credentials",
-      "Mobile-optimised for late-night couple browsing",
+      "Cream and gold design with classic lettering",
+      "Content written around what couples search for",
+      "Enquiry form with ceremony type, date and venue",
+      "Celebrant credentials shown clearly",
+      "Comfortable to read on a phone",
+    ],
+    highlights: [
+      { title: "5 landing pages", detail: "one for each ceremony and paperwork need" },
+      { title: "Ceremony enquiries", detail: "type, preferred date and venue" },
+      { title: "Direct contact", detail: "WhatsApp and phone from the site" },
     ],
     techStack: ["Next.js", "Tailwind CSS"],
     screenshot: {
@@ -164,19 +206,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     productName: "Philliez — Mobile-First PWA",
     industry: "Restaurant / American Comfort Food",
     location: "Chester Hill, NSW",
-    categories: ["Mobile Apps", "Web Development", "E-Commerce", "UI/UX Design"],
-    serviceType: "Mobile App",
+    categories: ["Mobile Web Apps", "Web Development", "E-Commerce", "UI/UX Design"],
+    serviceType: "Mobile Web App",
     year: "2025",
     shortDescription:
-      "Mobile-first Progressive Web App for a Chester Hill cheesesteak spot — app-like ordering, in the browser.",
-    longDescription:
-      "Dark app-style UI with a persistent bottom-nav bar (Menu / Directions / Order), integrated online ordering, geo-locator for directions, and a personality-forward voice ('Philly sauce is spicy'). Feels like a native ordering app but without the App Store download friction — installable as a PWA and shareable via one link.",
+      "A mobile-first web app for a Chester Hill cheesesteak spot, with app-style ordering in the browser.",
+    need:
+      "Give customers the feel of an ordering app without asking them to download one.",
+    built:
+      "A bold, dark web app with the menu, deals and ordering within thumb's reach, which can be added to the home screen.",
+    howItWorks: [
+      { title: "Open it", detail: "One link opens the app in the browser. There is no app store step." },
+      { title: "Choose", detail: "Customers browse menu boards, deals and signature sauces." },
+      { title: "Order", detail: "Favourites go into an order that stays one tap away." },
+    ],
     keyFeatures: [
-      "App-like bottom-nav (Menu / Directions / Order) persistent on scroll",
-      "Mobile-first dark UI with brand-forward voice",
-      "Integrated online ordering with menu categories",
-      "Directions + Google-reviews trust strip",
-      "Installable as a PWA — no App Store submission needed",
+      "Menu, directions and order buttons always on screen",
+      "Dark design that matches the brand's voice",
+      "Ordering by menu category",
+      "Directions and Google reviews",
+      "Can be added to the phone's home screen",
+    ],
+    highlights: [
+      { title: "Installable", detail: "home-screen web app, no app store" },
+      { title: "Order flow", detail: "menu, deals and ordering" },
+      { title: "App-style navigation", detail: "menu, directions and order in reach" },
     ],
     techStack: ["Next.js", "Tailwind CSS", "PWA"],
     screenshot: {
@@ -194,19 +248,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     productName: "Aladdin Shawarma — Blacktown",
     industry: "Restaurant / Quick-Service",
     location: "Blacktown, NSW",
-    categories: ["E-Commerce", "Web Development", "Mobile Apps", "UI/UX Design"],
+    categories: ["E-Commerce", "Web Development", "Mobile Web Apps", "UI/UX Design"],
     serviceType: "E-commerce",
     year: "2025",
     shortDescription:
-      "Playful, mobile-first ordering site for Blacktown's Middle Eastern kitchen — 'Home of the Magic Carpet.'",
-    longDescription:
-      "Distinctive dark + gold brand system, a live menu carousel with real prices, integrated ordering, catering funnel, and a pickup/delivery selector. Turns a busy shopfront brand into a mobile-first ordering channel with the same personality customers get in-store.",
+      "A playful ordering website for a Blacktown Middle Eastern kitchen, designed for phones first.",
+    need:
+      "Bring the personality of the shop online and make it easy to order for pickup or delivery.",
+    built:
+      "A dark and gold website with a priced menu, online ordering, and a planner for catering.",
+    howItWorks: [
+      { title: "Pick favourites", detail: "Customers browse signature dishes with prices." },
+      { title: "Make it theirs", detail: "They choose the base, meat and sauce before adding it." },
+      { title: "Pickup or delivery", detail: "The order continues online for pickup or delivery." },
+    ],
     keyFeatures: [
-      "'Home of the Magic Carpet' branded card carousel",
-      "Live menu carousel showing real per-item prices",
-      "Integrated ordering with pickup / delivery selector",
-      "Catering enquiry with event date + guest count",
-      "Trust strip surfacing Google rating + trading hours",
+      "'Home of the Magic Carpet' theme throughout",
+      "Menu with prices for each item",
+      "Online ordering with pickup or delivery",
+      "Catering planner by guest count",
+      "Google rating and opening hours",
+    ],
+    highlights: [
+      { title: "Online ordering", detail: "pickup and delivery" },
+      { title: "Feast planner", detail: "serving estimate by occasion and guests" },
+      { title: "Priced menu", detail: "favourites and family meals" },
     ],
     techStack: ["Next.js", "Tailwind CSS"],
     screenshot: {
@@ -228,15 +294,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     serviceType: "Website",
     year: "2025",
     shortDescription:
-      "Direct-call trade website for a Rockhampton plumber & gasfitter — every path leads to a phone call in one click.",
-    longDescription:
-      "Conversion-focused single-page site with a sticky call CTA in the header, hero + services + enquiry form, real business address embedded, and a mobile-first responsive layout. Built for tradies-on-phones searching for local help who don't want to fill out a long form.",
+      "A website for a Rockhampton plumber and gasfitter that makes calling the first and easiest step.",
+    need:
+      "Help people with a plumbing problem reach the business quickly, without filling in a long form.",
+    built:
+      "A clear website with six service pages, a phone number that is always visible, and a short enquiry form.",
+    howItWorks: [
+      { title: "Find the job", detail: "Six service pages cover everything from blocked drains to gas fitting." },
+      { title: "Call or enquire", detail: "The phone number is always in view, with a short form as a backup." },
+      { title: "Share the details", detail: "The form asks for the service, the suburb and a preferred time." },
+    ],
     keyFeatures: [
-      "Sticky (07) call-CTA in the header on every scroll position",
-      "Mobile-first responsive layout tuned for one-thumb browsing",
-      "Enquiry form with fast reply-by-email routing",
-      "Local-SEO metadata for the Rockhampton service area",
-      "Real business address embedded for Google Maps discovery",
+      "Phone number that stays visible while scrolling",
+      "Easy to use with one hand",
+      "Short enquiry form",
+      "Set up for local searches around Rockhampton",
+      "Business address and directions",
+    ],
+    highlights: [
+      { title: "6 service pages", detail: "from blocked drains to gas fitting" },
+      { title: "Call first", detail: "phone number always within reach" },
+      { title: "Job enquiries", detail: "service, suburb and preferred time" },
     ],
     techStack: ["Next.js", "Tailwind CSS"],
     screenshot: {
@@ -248,6 +326,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     featured: false,
     accent: "text-teal-500",
   },
+];
+
+const FEATURED_PROJECT =
+  PORTFOLIO_PROJECTS.find((p) => p.featured) ?? PORTFOLIO_PROJECTS[0];
+
+/** Homepage selection, featured first. Case Studies and Client Success both read this. */
+export const HOME_PROJECTS: PortfolioProject[] = [
+  FEATURED_PROJECT,
+  ...PORTFOLIO_PROJECTS.filter((p) => p.slug !== FEATURED_PROJECT.slug).slice(0, 3),
 ];
 
 /**

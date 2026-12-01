@@ -11,3 +11,9 @@
     @apply overflow-x-hidden bg-background font-sans text-foreground;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

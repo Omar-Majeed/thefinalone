@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, Check, MapPin } from "lucide-react";
 
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { DeviceFrame } from "@/components/portfolio/DeviceFrame";
+import { FinalCTA } from "@/components/portfolio/FinalCTA";
+import { ProjectCard } from "@/components/portfolio/ProjectCard";
+import { FillLink } from "@/components/ui/LinkButtons";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StepList } from "@/components/ui/StepList";
 import { canonical } from "@/lib/seo";
 import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/constants/portfolio";
 import { SITE_CONFIG } from "@/constants/site";
@@ -43,7 +48,7 @@ function projectSchema(project: PortfolioProject) {
     "@id": `${url}#case-study`,
     name: project.productName,
     headline: project.shortDescription,
-    description: project.longDescription,
+    description: project.built,
     creator: { "@id": `${base}/#organization` },
     dateCreated: project.year,
     inLanguage: "en-AU",
@@ -61,13 +66,20 @@ function projectSchema(project: PortfolioProject) {
 
 export default async function PortfolioDetailPage({ params }: Params) {
   const { slug } = await params;
-  const project = PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
+  const index = PORTFOLIO_PROJECTS.findIndex((p) => p.slug === slug);
+  const project = PORTFOLIO_PROJECTS[index];
   if (!project) notFound();
 
-  const isMobile = project.screenshot.orientation === "mobile";
-  const otherProjects = PORTFOLIO_PROJECTS.filter(
-    (p) => p.slug !== project.slug,
-  ).slice(0, 3);
+  // The next three in order, so every case study leads somewhere different.
+  const otherProjects = [1, 2, 3].map(
+    (step) => PORTFOLIO_PROJECTS[(index + step) % PORTFOLIO_PROJECTS.length],
+  );
+  const details = [
+    { label: "Services", items: project.categories },
+    { label: "Built with", items: project.techStack },
+    { label: "Industry", items: [project.industry] },
+    { label: "Year", items: [project.year] },
+  ];
 
   return (
     <main className="bg-background text-foreground">
@@ -77,209 +89,126 @@ export default async function PortfolioDetailPage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema(project)) }}
       />
 
-      {/* Hero */}
-      <section className="border-b border-foreground/[0.06] bg-background-alt py-16 sm:py-20">
-        <div className="container px-6">
+      <section className="bg-background-alt pb-14 pt-8 sm:pb-20 lg:pb-24">
+        <div className="container">
           <Link
             href="/portfolio"
-            className="mb-10 inline-flex items-center gap-1.5 text-sm font-medium text-foreground/60 transition-colors hover:text-primary"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#6B7280] transition-colors duration-300 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            All work
+            All projects
           </Link>
 
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-            {/* Copy column */}
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-semibold uppercase tracking-[0.14em] text-primary">
-                  {project.categories[0]}
-                </span>
-                <span aria-hidden className="text-foreground/25">·</span>
-                <span className="text-foreground/60">{project.industry}</span>
-              </div>
-
-              <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-                {project.productName}
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                <span aria-hidden className="h-px w-8 bg-current" />
+                {project.categories[0]}
+              </p>
+              <h1 className="mt-5 text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+                {project.clientName}
               </h1>
-
-              <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-foreground/50">
-                <MapPin className="h-3.5 w-3.5" aria-hidden />
-                {project.location} · {project.year}
+              <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-[#6B7280]">
+                <MapPin className="h-4 w-4" aria-hidden />
+                {project.location}
               </p>
-
-              <p className="mt-6 text-base leading-8 text-foreground/75 sm:text-lg">
-                {project.longDescription}
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-foreground/70 sm:text-lg">
+                {project.shortDescription}
               </p>
-
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {project.categories.map((c) => (
-                  <li
-                    key={c}
-                    className="inline-flex items-center rounded-full border border-foreground/10 bg-background px-3 py-1 text-xs font-medium text-foreground/70"
-                  >
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Image column */}
-            <div
-              className={
-                "relative " +
-                (isMobile ? "mx-auto w-full max-w-[340px]" : "w-full")
-              }
-            >
-              <DeviceFrame variant={isMobile ? "mobile" : "desktop"}>
-                <Image
-                  src={project.screenshot.src}
-                  alt={project.screenshot.alt}
-                  width={isMobile ? 750 : 1440}
-                  height={isMobile ? 1624 : 900}
-                  priority
-                  className="h-full w-full object-cover object-top"
-                />
-              </DeviceFrame>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features + tech */}
-      <section className="bg-background py-20 sm:py-24">
-        <div className="container px-6">
-          <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[1.5fr_1fr]">
-            <div>
-              <span className="text-sm font-semibold text-primary">What we built</span>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Features that shipped
-              </h2>
-              <ul className="mt-8 space-y-4">
-                {project.keyFeatures.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
+              <ul className="mt-7 space-y-3">
+                {project.highlights.map((item) => (
+                  <li key={item.title} className="flex items-start gap-3">
                     <span
                       aria-hidden
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                    />
-                    <p className="text-base leading-7 text-foreground/75">{f}</p>
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                    >
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    <span className="text-base text-[#6B7280]">
+                      <span className="font-semibold text-foreground">{item.title}:</span>{" "}
+                      {item.detail}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
-
-            <aside className="rounded-2xl border border-foreground/10 bg-background-alt p-8">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-foreground/60">
-                Stack
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.techStack.map((t) => (
-                  <li
-                    key={t}
-                    className="inline-flex items-center rounded-full border border-foreground/15 bg-background px-3 py-1 text-xs font-medium text-foreground/75"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.14em] text-foreground/60">
-                Type
-              </h3>
-              <p className="mt-2 text-sm text-foreground/75">
-                {project.serviceType}
-              </p>
-
-              <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.14em] text-foreground/60">
-                Industry
-              </h3>
-              <p className="mt-2 text-sm text-foreground/75">{project.industry}</p>
-            </aside>
+            <DeviceFrame project={project} priority sizes="(min-width: 1024px) 640px, 100vw" />
           </div>
         </div>
       </section>
 
-      {/* Other work */}
-      <section className="border-t border-foreground/[0.06] bg-background-alt py-20 sm:py-24">
-        <div className="container px-6">
-          <div className="mx-auto max-w-6xl">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <span className="text-sm font-semibold text-primary">More work</span>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Explore other builds
-                </h2>
-              </div>
-              <Link
-                href="/portfolio"
-                className="hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80 sm:inline-flex"
-              >
-                All projects
-                <ArrowUpRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </div>
+      <section className="bg-white py-12 sm:py-20 lg:py-24">
+        <div className="container grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">The need</h2>
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#6B7280] sm:text-lg">
+              {project.need}
+            </p>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">What we built</h2>
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#6B7280] sm:text-lg">
+              {project.built}
+            </p>
+          </div>
+        </div>
+      </section>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {otherProjects.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/portfolio/${p.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-foreground/10 bg-background transition-shadow duration-300 hover:shadow-[0_20px_50px_-40px_rgba(15,23,42,0.35)]"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-background-alt">
-                    <Image
-                      src={p.screenshot.src}
-                      alt={p.screenshot.alt}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                      {p.categories[0]}
-                    </div>
-                    <p className="mt-2 text-base font-semibold tracking-tight text-foreground group-hover:text-primary">
-                      {p.productName}
-                    </p>
-                    <p className="mt-1 text-xs text-foreground/50">{p.location}</p>
-                  </div>
-                </Link>
+      <section className="bg-background-alt py-12 sm:py-20 lg:py-24">
+        <div className="container">
+          <SectionHeading title="How it works" />
+          <StepList steps={project.howItWorks} className="mt-8 lg:mt-12" />
+        </div>
+      </section>
+
+      <section className="bg-white py-12 sm:py-20 lg:py-24">
+        <div className="container grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div>
+            <SectionHeading title="What went live" />
+            <ul className="mt-8 divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
+              {project.keyFeatures.map((feature) => (
+                <li key={feature} className="flex items-start gap-3 py-4">
+                  <Check
+                    className="mt-1 h-4 w-4 shrink-0 text-primary"
+                    strokeWidth={2.5}
+                    aria-hidden
+                  />
+                  <span className="text-base text-[#4B5563]">{feature}</span>
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
+          <dl className="space-y-6 self-start rounded-xl border border-[#E5E7EB] bg-background-alt p-6 sm:p-8">
+            {details.map(({ label, items }) => (
+              <div key={label}>
+                <dt className="text-base font-semibold text-foreground">{label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-[#6B7280] sm:text-base">
+                  {items.join(", ")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="bg-background-alt py-12 sm:py-20 lg:py-24">
+        <div className="container">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading title="More of our work" />
+            <FillLink href="/portfolio" className="rounded-full px-6 py-2.5">
+              All projects
+            </FillLink>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:mt-10 lg:grid-cols-3">
+            {otherProjects.map((other) => (
+              <ProjectCard key={other.slug} project={other} />
+            ))}
           </div>
         </div>
       </section>
 
+      <FinalCTA className="bg-white" />
       <Footer />
     </main>
-  );
-}
-
-function DeviceFrame({
-  variant,
-  children,
-}: {
-  variant: "desktop" | "mobile";
-  children: React.ReactNode;
-}) {
-  if (variant === "mobile") {
-    return (
-      <div className="relative rounded-[42px] border border-foreground/15 bg-foreground p-2 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.5)]">
-        <div className="overflow-hidden rounded-[34px] bg-foreground">
-          {children}
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-background shadow-[0_30px_60px_-40px_rgba(15,23,42,0.35)]">
-      <div className="flex items-center gap-1.5 border-b border-foreground/10 bg-foreground/[0.03] px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" aria-hidden />
-      </div>
-      {children}
-    </div>
   );
 }

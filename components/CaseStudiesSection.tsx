@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/constants/portfolio";
+import { HOME_PROJECTS, type PortfolioProject } from "@/constants/portfolio";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -20,8 +20,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * raw rectangles.
  */
 export function CaseStudiesSection() {
-  const featured = PORTFOLIO_PROJECTS.find((p) => p.featured) ?? PORTFOLIO_PROJECTS[0];
-  const rest = PORTFOLIO_PROJECTS.filter((p) => p.slug !== featured.slug).slice(0, 3);
+  const [featured, ...rest] = HOME_PROJECTS;
 
   return (
     <section

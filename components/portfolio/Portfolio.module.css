@@ -1,0 +1,456 @@
+/* Portfolio hero only. Everything else on the page uses the site's shared styles. */
+.heroLayout {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  padding-block: 40px 48px;
+}
+
+.intro {
+  padding-right: 24px;
+}
+
+.buildNote {
+  max-width: 340px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.storyWall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+  padding-left: 12px;
+}
+
+.storyColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.storyColumn:first-child {
+  padding-top: 28px;
+}
+
+.story {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 12px;
+  box-shadow:
+    0 5px 9px rgb(17 24 39 / 5%),
+    0 18px 28px -15px rgb(17 24 39 / 28%);
+  transition:
+    transform 0.3s ease-out,
+    box-shadow 0.3s ease-out;
+}
+
+.story:focus-visible {
+  outline: 2px solid #5abb4a;
+  outline-offset: 3px;
+}
+
+.storyPhoto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.photoImage {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand {
+  position: absolute;
+  z-index: 2;
+  top: 23px;
+  left: 22px;
+  right: 16px;
+  line-height: 1.1;
+}
+
+.brand small {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+}
+
+/* 1px past the edge, so nothing behind it can show through at the bottom. */
+.storyFooter {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -1px;
+  padding: 46px 22px 24px;
+}
+
+.storyTitle {
+  display: block;
+  margin-bottom: 16px;
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.storyLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.storyLink svg {
+  flex: 0 0 auto;
+  transition: transform 0.3s ease;
+}
+
+.ammoun {
+  height: 312px;
+  background: #123e2a;
+  color: #fff;
+}
+
+.ammoun .photoImage {
+  object-position: 72% 26%;
+  transform: scale(1.8);
+  transform-origin: 72% 26%;
+}
+
+.ammoun::after,
+.aladdin::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgb(6 41 24 / 70%), transparent 36%);
+}
+
+.ammoun .brand {
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 2vw, 27px);
+  letter-spacing: 0.16em;
+  color: #fff2d4;
+}
+
+.ammoun .brand small {
+  letter-spacing: 0.28em;
+}
+
+.ammoun .storyFooter {
+  background: linear-gradient(transparent, rgb(6 41 24 / 86%) 50%, #062918);
+}
+
+.qazi {
+  height: 244px;
+  background: #eee5d5;
+  color: #493d29;
+}
+
+.qazi .brand {
+  right: auto;
+  width: 104px;
+  font-family: Georgia, serif;
+  font-size: 36px;
+}
+
+.qazi .brand small {
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+/* Sits beside the name and ends above the text, so neither covers the other. */
+.browserPreview {
+  position: absolute;
+  top: 26px;
+  left: 45%;
+  width: 60%;
+  transform: rotate(-4deg);
+  border: 3px solid #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgb(91 72 39 / 17%);
+  transition: transform 0.5s ease;
+}
+
+.browserPreview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qazi .storyFooter {
+  padding-top: 24px;
+  background: #eee5d5;
+}
+
+.philliez {
+  height: 284px;
+  background: #f5c442;
+  color: #282113;
+}
+
+.philliez .brand {
+  font-family: Georgia, serif;
+  font-size: 35px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.phonePreview {
+  position: absolute;
+  top: 76px;
+  left: 21%;
+  width: 59%;
+  max-width: 180px;
+  max-height: 190px;
+  overflow: hidden;
+  padding: 5px;
+  border-radius: 24px;
+  background: #101112;
+  box-shadow: 0 15px 30px rgb(97 59 0 / 28%);
+  transition: transform 0.5s ease;
+}
+
+.phonePreview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+}
+
+.philliez .storyFooter {
+  padding-top: 64px;
+  background: linear-gradient(transparent, #f5c442 34%);
+}
+
+.aladdin {
+  height: 300px;
+  background: #101216;
+  color: #fff;
+}
+
+/* The photo stops above the text, so the menu board and the title never overlap. */
+.aladdin .storyPhoto {
+  bottom: 104px;
+}
+
+.aladdin .photoImage {
+  object-position: 78% 50%;
+  transform: scale(1.6);
+  transform-origin: 62% 54%;
+}
+
+.aladdin::after {
+  background:
+    linear-gradient(90deg, #101216 18%, transparent 30%),
+    linear-gradient(180deg, rgb(16 18 22 / 70%), transparent 24%);
+}
+
+.aladdin .brand {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #e5b94e;
+}
+
+.aladdin .brand small {
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.aladdin .storyFooter {
+  padding-top: 24px;
+  background: linear-gradient(transparent, #101216 24px);
+}
+
+@media (max-width: 1023px) {
+  .heroLayout {
+    display: block;
+    padding-block: 40px 48px;
+  }
+
+  .intro {
+    padding: 0;
+  }
+
+  .buildNote {
+    display: none;
+  }
+
+  .storyWall {
+    max-width: 640px;
+    padding: 0;
+    margin: 36px auto 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .storyWall,
+  .storyColumn {
+    gap: 12px;
+  }
+
+  .ammoun {
+    height: 262px;
+  }
+
+  .qazi {
+    height: 236px;
+  }
+
+  .philliez {
+    height: 254px;
+  }
+
+  .aladdin {
+    height: 272px;
+  }
+
+  .aladdin .storyPhoto {
+    top: 70px;
+    bottom: 104px;
+  }
+
+  .aladdin .photoImage {
+    transform: scale(1.9);
+    transform-origin: 86% 50%;
+  }
+
+  .aladdin::after {
+    display: none;
+  }
+
+  .aladdin .storyFooter {
+    padding-top: 24px;
+  }
+
+  .brand {
+    top: 18px;
+    left: 15px;
+    right: 12px;
+  }
+
+  .ammoun .brand {
+    font-size: clamp(15px, 4.1vw, 23px);
+    letter-spacing: 0.09em;
+  }
+
+  .qazi .brand,
+  .philliez .brand {
+    font-size: 29px;
+  }
+
+  .qazi .brand {
+    width: 68px;
+  }
+
+  .aladdin .brand {
+    font-size: 24px;
+  }
+
+  .browserPreview {
+    top: 30px;
+    left: 50%;
+    width: 84%;
+  }
+
+  .storyFooter {
+    padding: 35px 15px 18px;
+  }
+
+  .qazi .storyFooter {
+    padding-top: 18px;
+  }
+
+  .storyTitle {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .storyLink {
+    font-size: 12px;
+  }
+
+  .phonePreview {
+    top: 66px;
+    left: 17%;
+    width: 67%;
+    max-height: 170px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+
+  .phonePreview img {
+    border-radius: 14px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .story:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 10px 16px rgb(17 24 39 / 8%),
+      0 24px 35px -15px rgb(17 24 39 / 30%);
+  }
+
+  .story:hover .storyLink svg {
+    transform: translateX(4px);
+  }
+
+  .ammoun:hover .photoImage {
+    transform: scale(1.88);
+  }
+
+  .aladdin:hover .photoImage {
+    transform: scale(1.68);
+  }
+
+  .qazi:hover .browserPreview {
+    transform: rotate(-1deg) translateY(-3px);
+  }
+
+  .philliez:hover .phonePreview {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: arrive 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .storyColumn:first-child {
+    animation: arrive 0.85s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .storyColumn:last-child {
+    animation: arrive 0.85s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .story * {
+    transition: none !important;
+  }
+}

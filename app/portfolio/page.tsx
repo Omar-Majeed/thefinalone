@@ -4,10 +4,8 @@ import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { canonical } from "@/lib/seo";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
-import { PhilosophyStrip } from "@/components/portfolio/PhilosophyStrip";
 import { FeaturedShowcase } from "@/components/portfolio/FeaturedShowcase";
 import { HorizontalExplorer } from "@/components/portfolio/HorizontalExplorer";
-import { TechCapabilities } from "@/components/portfolio/TechCapabilities";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { PORTFOLIO_PROJECTS } from "@/constants/portfolio";
 
@@ -19,19 +17,15 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
-  const featured = PORTFOLIO_PROJECTS.find((p) => p.featured);
-  // Everything except the featured one goes into the explorer grid.
-  const rest = PORTFOLIO_PROJECTS.filter((p) => !p.featured);
+  const featured = PORTFOLIO_PROJECTS.find((p) => p.slug === "tyre-express");
 
   return (
     <main className="bg-background">
       <Breadcrumb path="/portfolio" />
-      <PortfolioHero />
-      <PhilosophyStrip />
+      <PortfolioHero projects={PORTFOLIO_PROJECTS} />
       {featured && <FeaturedShowcase project={featured} />}
-      <HorizontalExplorer projects={rest} />
-      <TechCapabilities />
-      <FinalCTA />
+      <HorizontalExplorer projects={PORTFOLIO_PROJECTS} />
+      <FinalCTA className="bg-white" />
       <Footer />
     </main>
   );
