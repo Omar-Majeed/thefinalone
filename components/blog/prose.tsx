@@ -9,12 +9,13 @@
 import Link from "next/link";
 import { AlertCircle, Info, Lightbulb, TriangleAlert } from "lucide-react";
 import type React from "react";
+import { CodeBlock } from "./CodeBlock";
 
 export function H2({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
     <h2
       id={id}
-      className="scroll-mt-24 pt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+      className="scroll-mt-24 pt-4 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
     >
       {children}
     </h2>
@@ -25,7 +26,7 @@ export function H3({ children, id }: { children: React.ReactNode; id?: string })
   return (
     <h3
       id={id}
-      className="scroll-mt-24 pt-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+      className="scroll-mt-24 pt-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
     >
       {children}
     </h3>
@@ -48,7 +49,7 @@ export function A({ href, children }: { href: string; children: React.ReactNode 
         href={href}
         target="_blank"
         rel="noopener"
-        className="font-medium text-primary underline-offset-4 hover:underline"
+        className="font-semibold text-primary underline-offset-4 transition-colors duration-300 hover:text-primary-600 hover:underline"
       >
         {children}
       </a>
@@ -57,7 +58,7 @@ export function A({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className="font-medium text-primary underline-offset-4 hover:underline"
+      className="font-semibold text-primary underline-offset-4 transition-colors duration-300 hover:text-primary-600 hover:underline"
     >
       {children}
     </Link>
@@ -108,11 +109,7 @@ export function Code({ children }: { children: React.ReactNode }) {
 }
 
 export function Pre({ children, lang }: { children: string; lang?: string }) {
-  return (
-    <pre className="overflow-x-auto rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5 text-sm leading-6 text-foreground/85">
-      <code className={lang ? `language-${lang}` : undefined}>{children}</code>
-    </pre>
-  );
+  return <CodeBlock code={children} lang={lang} />;
 }
 
 export function Blockquote({
@@ -141,9 +138,9 @@ const CALLOUT_STYLES: Record<
   { border: string; bg: string; icon: React.ReactNode }
 > = {
   info: {
-    border: "border-blue-500/25",
-    bg: "bg-blue-500/[0.04]",
-    icon: <Info className="h-4 w-4 text-blue-600" aria-hidden />,
+    border: "border-primary/30",
+    bg: "bg-primary/[0.06]",
+    icon: <Info className="h-4 w-4 text-primary" aria-hidden />,
   },
   warn: {
     border: "border-amber-500/25",
@@ -174,7 +171,7 @@ export function Callout({
   const style = CALLOUT_STYLES[tone];
   return (
     <aside
-      className={`flex gap-3 rounded-2xl border ${style.border} ${style.bg} p-4 text-[15px] leading-7 text-foreground/80`}
+      className={`flex gap-3 rounded-xl border ${style.border} ${style.bg} p-4 text-[15px] leading-7 text-foreground/80`}
     >
       <span className="mt-1 shrink-0">{style.icon}</span>
       {/*
@@ -212,7 +209,7 @@ export function Figure({
 }) {
   return (
     <figure className="my-8 flex flex-col items-stretch">
-      <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-background-alt p-4 sm:p-6">
+      <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-background-alt p-4 sm:p-6">
         {/* Using <img> rather than next/image: SVGs are already minimal, and
             next/image's optimizer skips them by default. Keeps responsive
             scaling simple via width:100%. */}
