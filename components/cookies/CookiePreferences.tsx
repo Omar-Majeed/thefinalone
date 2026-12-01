@@ -495,18 +495,17 @@ export default function CookiePreferences() {
         transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.5 }}
         whileHover={{ scale: 1.08, y: -2 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-6 left-6 z-[9998] flex h-14 w-14 items-center justify-center
+        className="fixed bottom-6 left-6 z-[9998] flex h-11 w-11 items-center justify-center
           rounded-full bg-primary-500 shadow-[0_4px_20px_rgba(90,187,74,0.35)]
           transition-shadow duration-300 hover:shadow-[0_8px_32px_rgba(90,187,74,0.5)]
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500
-          focus-visible:ring-offset-2 max-md:bottom-4 max-md:left-4 max-md:h-12 max-md:w-12"
+          focus-visible:ring-offset-2 max-md:bottom-4 max-md:left-4"
       >
         <Image
           src="/images/cookies/revisit.svg"
           alt="Cookie preferences"
-          width={28}
-          height={28}
-          className="max-md:h-6 max-md:w-6"
+          width={22}
+          height={22}
         />
       </motion.button>
 

@@ -49,10 +49,10 @@ export function processChatAction(
             text: "Great! Which area interests you the most?",
             options: [
               "AI Integration",
-              "Backend & API",
+              "Backend & API Development",
               "Digital Marketing",
-              "Mobile App",
-              "SEO Services",
+              "Mobile App Development",
+              "SEO",
               "UI/UX Design",
               "Web Development",
               "Web Scraping",

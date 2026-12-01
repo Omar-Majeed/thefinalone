@@ -2,10 +2,10 @@ export const PROJECT_TYPES = [
   "Web Development",
   "Mobile App Development",
   "Backend & API Development",
-  "Search Engine Optimization",
+  "SEO",
   "Digital Marketing",
   "UI/UX Design",
-  "AI Services Integration",
+  "AI Integration",
   "Web Scraping",
   "Other / Not sure yet",
 ] as const;

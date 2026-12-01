@@ -1,0 +1,106 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  stroke: #e3ebe1;
+  stroke-width: 1;
+}
+
+.link {
+  stroke: #b8e5af;
+  stroke-width: 4;
+}
+
+/* Hidden by default, so reduced-motion visitors get a clean static scene. */
+.pulse {
+  stroke: #5abb4a;
+  stroke-width: 4;
+  stroke-dasharray: 45 200;
+  stroke-dashoffset: 45;
+  opacity: 0;
+}
+
+.glow {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: appear 0.7s ease-out both;
+  }
+
+  .pulse {
+    animation: travel 4.8s linear infinite;
+  }
+
+  .glow {
+    animation: arrive 4.8s ease-out infinite;
+  }
+
+  .led {
+    animation: blink 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes appear {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* Light leaves the backend and reaches the tile in the first 22% of a cycle. */
+@keyframes travel {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 45;
+  }
+
+  22% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+
+  22.1%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+
+/* The matching device lights up as the pulse lands, then settles. */
+@keyframes arrive {
+  0%,
+  18% {
+    opacity: 0;
+  }
+
+  24% {
+    opacity: 0.9;
+  }
+
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}

@@ -1,3 +1,5 @@
+import { SERVICE_LINKS } from "./services-page";
+
 export type FooterLink = { label: string; href: string };
 
 export const FOOTER_NAV: FooterLink[] = [
@@ -8,13 +10,7 @@ export const FOOTER_NAV: FooterLink[] = [
   { label: "About", href: "/about" },
 ];
 
-export const FOOTER_SERVICES: FooterLink[] = [
-  { label: "Web Development", href: "/services/web-development" },
-  { label: "Mobile Apps", href: "/services/mobile-app-development" },
-  { label: "UI/UX Design", href: "/services/ui-ux-design" },
-  { label: "AI Integration", href: "/services/ai-integration" },
-  { label: "SEO / Marketing", href: "/services/seo" },
-];
+export const FOOTER_SERVICES: FooterLink[] = SERVICE_LINKS;
 
 export const FOOTER_CONTACT = {
   email: "contact@axenity.com",

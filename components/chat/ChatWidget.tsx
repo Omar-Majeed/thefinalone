@@ -41,7 +41,7 @@ export default function ChatWidget() {
     
     const timer = setTimeout(() => {
       setShowTooltip(true);
-    }, 4000);
+    }, 25000);
     
     return () => clearTimeout(timer);
   }, [hasInteracted]);
@@ -202,7 +202,7 @@ export default function ChatWidget() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  className="relative rounded-2xl rounded-br-sm bg-white px-4 py-3 text-sm font-medium text-gray-800 shadow-xl border border-gray-100 mb-1"
+                  className="relative rounded-2xl rounded-br-sm bg-white px-4 py-3 text-sm font-medium text-gray-800 shadow-xl max-md:px-3 max-md:py-2 max-md:text-xs border border-gray-100 mb-1"
                 >
                   👋 Hi there! Need help?
                   {/* Small triangle pointer */}
@@ -224,10 +224,10 @@ export default function ChatWidget() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.8, y: 20 }}
               onClick={() => setIsOpen(true)}
-              className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_4px_20px_rgba(90,187,74,0.35)] transition-shadow duration-300 hover:shadow-[0_8px_32px_rgba(90,187,74,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 max-md:h-12 max-md:w-12"
+              className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_4px_20px_rgba(90,187,74,0.35)] transition-shadow duration-300 hover:shadow-[0_8px_32px_rgba(90,187,74,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 max-md:h-11 max-md:w-11"
               aria-label="Open chat widget"
             >
-              <MessageCircle className="h-7 w-7 max-md:h-6 max-md:w-6" />
+              <MessageCircle className="h-7 w-7 max-md:h-5 max-md:w-5" />
               
               {/* Notification Badge */}
               {showTooltip && !hasInteracted && (
