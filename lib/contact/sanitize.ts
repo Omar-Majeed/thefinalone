@@ -44,5 +44,11 @@ export function sanitizeContactFields(fields: ContactFields): ContactFields {
     company: fields.company ? sanitizeText(fields.company) : "",
     projectType: sanitizeText(fields.projectType),
     message: sanitizeMultiline(fields.message),
+    services: fields.services?.map(sanitizeText),
+    budget: fields.budget ? sanitizeText(fields.budget) : undefined,
+    timeline: fields.timeline ? sanitizeText(fields.timeline) : undefined,
+    contactMethod: fields.contactMethod ? sanitizeText(fields.contactMethod) : undefined,
+    phone: fields.phone ? sanitizeText(fields.phone) : undefined,
+    bestTime: fields.bestTime ? sanitizeText(fields.bestTime) : undefined,
   };
 }

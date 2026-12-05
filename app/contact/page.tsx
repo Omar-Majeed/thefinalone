@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
+
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { AuthorAvatar } from "@/components/blog/AuthorAvatar";
+import { ContactLive, TrackedLink } from "@/components/contact/ContactLive";
+import { EnquiryWizard } from "@/components/contact/EnquiryWizard";
+import { Reveal, SpotlightSurface } from "@/components/about/AboutInteractive";
+import { ENQUIRY } from "@/constants/contact";
+import { PORTFOLIO_PROJECTS } from "@/constants/portfolio";
 import { canonical } from "@/lib/seo";
-import { TrustPanel } from "@/components/contact/TrustPanel";
-import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | Let's Build Together",
@@ -12,151 +19,134 @@ export const metadata: Metadata = {
   alternates: canonical("/contact"),
 };
 
+const CHANNELS = [
+  { icon: Mail, title: "Email us", detail: ENQUIRY.email, href: `mailto:${ENQUIRY.email}`, event: "email_click" },
+  { icon: Phone, title: "Call us", detail: ENQUIRY.phoneDisplay, href: ENQUIRY.phoneHref, event: "phone_click" },
+  { icon: MessageCircle, title: "WhatsApp", detail: "Message us now", href: ENQUIRY.whatsappHref, event: "whatsapp_click" },
+];
+
+const NEXT_STEPS = [
+  { title: "We reply", detail: `A real person reads your message and replies within ${ENQUIRY.replyPromise}.` },
+  { title: "We talk", detail: "A short call to understand your goals, users and constraints." },
+  { title: "You get a plan", detail: "A clear scope, approach and quote, before anything is built." },
+];
+
 export default function ContactPage() {
   return (
     <main className="bg-background text-foreground">
       <Breadcrumb path="/contact" />
-      <ContactSplit />
+      <SpotlightSurface className="bg-background-alt">
+        <div className="container grid gap-10 pb-16 pt-8 sm:pt-12 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-14 lg:pb-20 lg:pt-14">
+          {/* The form comes first on phones; on large screens it sits on the right and stays in view. */}
+          <Reveal delay={0.1} className="lg:sticky lg:top-28 lg:order-2">
+            <EnquiryWizard />
+          </Reveal>
+
+          <div className="lg:order-1">
+            <Reveal>
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                <span aria-hidden className="h-px w-8 bg-current" />
+                Get in touch
+              </p>
+              <h1 className="mt-5 text-balance text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+                Let&apos;s build something that actually performs
+              </h1>
+              <p className="mt-5 text-pretty text-base leading-relaxed text-foreground/70 sm:text-lg">
+                Tell us about your project. We review every message personally and reply within{" "}
+                {ENQUIRY.replyPromise}.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="mt-8">
+              <ContactLive />
+            </Reveal>
+
+            <ul className="mt-4 grid gap-3">
+              {CHANNELS.map(({ icon: Icon, title, detail, href, event }, i) => (
+                <li key={title}>
+                  <Reveal from="left" delay={0.15 + i * 0.08}>
+                    <TrackedLink
+                      href={href}
+                      event={event}
+                      className="group flex items-center gap-4 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-[0_18px_40px_-20px_rgba(17,24,39,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-foreground">{title}</span>
+                        <span className="block truncate text-sm text-[#6B7280]">{detail}</span>
+                      </span>
+                      <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                    </TrackedLink>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+
+            <Reveal delay={0.1} className="mt-8">
+              <figure className="rounded-2xl border border-[#E5E7EB] bg-white p-5 sm:p-6">
+                <blockquote className="text-base leading-relaxed text-foreground">
+                  &ldquo;Every enquiry comes straight to me. I read it myself, and you&apos;ll hear back within{" "}
+                  {ENQUIRY.replyPromise}.&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 flex items-center gap-3">
+                  <AuthorAvatar name="Muhammad Omar" />
+                  <span>
+                    <span className="block text-sm font-semibold text-foreground">Muhammad Omar</span>
+                    <span className="block text-sm text-[#6B7280]">Co-Founder &amp; CEO, Axenity</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+          </div>
+        </div>
+
+        {/* Full-width band, so neither column runs on alone below the form. */}
+        <div className="container pb-16 lg:pb-24">
+          <div className="grid gap-10 border-t border-[#E5E7EB] pt-12 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:pt-16">
+            <Reveal>
+              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">What happens next</h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-[#6B7280]">
+                No sales scripts and no obligation. Just a clear answer on how we would build it.
+              </p>
+            </Reveal>
+            <ol className="grid gap-4 sm:grid-cols-3">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <Reveal delay={0.1 + i * 0.1} className="h-full">
+                    <div className="h-full rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-[0_18px_40px_-20px_rgba(17,24,39,0.2)] sm:p-6">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-4 font-semibold text-foreground">{step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#6B7280]">{step.detail}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <Reveal delay={0.1} className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-8">
+            <h2 className="shrink-0 text-sm font-semibold uppercase tracking-[0.14em] text-[#6B7280]">Recent clients</h2>
+            <ul className="flex flex-wrap gap-2">
+              {PORTFOLIO_PROJECTS.map((project) => (
+                <li key={project.slug}>
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="inline-flex min-h-9 items-center rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-3.5 text-sm font-semibold text-foreground transition-colors duration-300 hover:border-primary hover:bg-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {project.clientName}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </SpotlightSurface>
       <Footer />
     </main>
-  );
-}
-
-function ContactSplit() {
-  return (
-    <>
-      {/*
-        ── PAGE STRUCTURE ──────────────────────────────────────────────────
-        Mobile:  stacked — dark hero banner → white form section
-        Desktop: true side-by-side split occupying the full viewport height
-                 Left  = dark panel (bg-foreground) — trust + stats
-                 Right = white panel — form
-        ────────────────────────────────────────────────────────────────── */}
-
-      {/* ── MOBILE top bar (hidden on lg) ── */}
-      <div className="bg-foreground px-6 py-14 lg:hidden">
-        {/* Radial glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          style={{
-            background:
-              "radial-gradient(55% 40% at 20% 50%, rgba(90,187,74,0.18) 0%, transparent 70%)",
-          }}
-        />
-        {/*
-          Mobile copy uses h2 because the desktop TrustPanel below already
-          owns the page's <h1>. Both live in the DOM simultaneously; only one
-          is visible per viewport.
-        */}
-        <TrustPanel as="h2" />
-      </div>
-
-      {/* ── Desktop split (lg+) ── */}
-      <div className="hidden lg:flex lg:min-h-[calc(100vh-64px)]">
-
-        {/* LEFT — dark trust panel */}
-        <div className="relative flex w-[45%] shrink-0 flex-col bg-foreground px-12 py-16 xl:px-16 xl:py-20">
-          {/* Radial glow */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-            style={{
-              background:
-                "radial-gradient(60% 50% at 15% 50%, rgba(90,187,74,0.16) 0%, transparent 65%)",
-            }}
-          />
-          {/* Subtle grid texture */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div className="relative z-10 flex h-full flex-col">
-            <TrustPanel />
-          </div>
-        </div>
-
-        {/* RIGHT — form panel */}
-        <div className="relative flex flex-1 flex-col items-center justify-center bg-[#F9F9F9] px-10 py-16 xl:px-16 xl:py-20">
-          {/* Subtle radial from left edge — bleeds warmth from the dark panel */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(50% 60% at 0% 50%, rgba(90,187,74,0.06) 0%, transparent 60%)",
-            }}
-          />
-
-          <div className="relative z-10 w-full max-w-lg">
-            {/* Form card */}
-            <div className="rounded-[28px] border border-[#E5E7EB] bg-white p-8 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.18)] xl:p-10">
-              {/* Card header */}
-              <div className="mb-8 border-b border-[#F3F4F6] pb-6">
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                  New Project Enquiry
-                </span>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
-                  Tell us about your project
-                </h2>
-                <p className="mt-1.5 text-sm leading-6 text-[#6B7280]">
-                  All fields marked with a dot are required. We&apos;ll be in touch shortly.
-                </p>
-              </div>
-
-              <ContactForm idPrefix="contact-desktop" />
-            </div>
-
-            {/* Below-card reassurance row */}
-            <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-[#9CA3AF]">
-              {[
-                "No spam, ever",
-                "Reply within 24h",
-                "Free initial consultation",
-              ].map((item) => (
-                <span key={item} className="flex items-center gap-1.5">
-                  <span className="h-1 w-1 rounded-full bg-primary/50" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── MOBILE form section (hidden on lg) ── */}
-      <div className="bg-[#F9F9F9] px-6 py-14 lg:hidden">
-        <div className="mx-auto max-w-lg">
-          <div className="rounded-[28px] border border-[#E5E7EB] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.18)] sm:p-8">
-            <div className="mb-7 border-b border-[#F3F4F6] pb-5">
-              <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                New Project Enquiry
-              </span>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
-                Tell us about your project
-              </h2>
-              <p className="mt-1.5 text-sm leading-6 text-[#6B7280]">
-                We review every submission personally and respond within one business day.
-              </p>
-            </div>
-            <ContactForm idPrefix="contact-mobile" />
-          </div>
-
-          <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-[#9CA3AF]">
-            {["No spam, ever", "Reply within 24h", "Free consultation"].map((item) => (
-              <span key={item} className="flex items-center gap-1.5">
-                <span className="h-1 w-1 rounded-full bg-primary/50" />
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </>
   );
 }

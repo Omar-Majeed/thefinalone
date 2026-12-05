@@ -24,6 +24,12 @@ export interface NewLeadNotificationProps {
   message: string;
   /** Pre-formatted, human-readable submission timestamp. */
   submittedAt: string;
+  services?: string[];
+  budget?: string;
+  timeline?: string;
+  contactMethod?: string;
+  phone?: string;
+  bestTime?: string;
 }
 
 const { colors, fontStack } = EMAIL_BRAND;
@@ -35,6 +41,12 @@ export function NewLeadNotification({
   projectType,
   message,
   submittedAt,
+  services,
+  budget,
+  timeline,
+  contactMethod,
+  phone,
+  bestTime,
 }: NewLeadNotificationProps) {
   return (
     <Html>
@@ -70,7 +82,12 @@ export function NewLeadNotification({
               }
             />
             <DetailRow label="Company" value={company || "—"} />
-            <DetailRow label="Project Type" value={projectType} />
+            <DetailRow label="Services" value={services?.length ? services.join(", ") : projectType} />
+            {budget && <DetailRow label="Budget" value={budget} />}
+            {timeline && <DetailRow label="Timeline" value={timeline} />}
+            {contactMethod && <DetailRow label="Reply by" value={contactMethod} />}
+            {phone && <DetailRow label="Phone" value={phone} />}
+            {bestTime && <DetailRow label="Best time" value={bestTime} />}
             <DetailRow label="Submitted" value={submittedAt} isLast />
           </Section>
 

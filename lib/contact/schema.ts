@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { PROJECT_TYPES } from "@/constants/contact";
+import { ENQUIRY, PROJECT_TYPES } from "@/constants/contact";
+
+const oneOf = (list: readonly string[], message: string) =>
+  z.string().trim().refine((value) => value === "" || list.includes(value), message).optional();
 
 /**
  * Shared contact submission schema.
@@ -39,11 +42,29 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Tell us a bit more about your project (at least 10 characters).")
     .max(5000, "Message must be 5000 characters or fewer."),
+  /** Wizard answers. Optional, so the shorter home page form keeps working. */
+  services: z
+    .array(z.string().refine((value) => (PROJECT_TYPES as readonly string[]).includes(value), "Select a valid service."))
+    .max(PROJECT_TYPES.length)
+    .optional(),
+  budget: oneOf(ENQUIRY.budgets, "Select a budget range."),
+  timeline: oneOf(ENQUIRY.timelines, "Select a timeline."),
+  contactMethod: oneOf(ENQUIRY.contactMethods, "Select how we should reply."),
+  phone: z
+    .string()
+    .trim()
+    .max(30, "Phone number must be 30 characters or fewer.")
+    .regex(/^[+\d\s()-]*$/, "Enter a valid phone number.")
+    .optional(),
+  bestTime: z.string().trim().max(80, "Keep this under 80 characters.").optional(),
   /** Cloudflare Turnstile token issued by the client widget. */
   token: z.string().min(1, "Verification failed. Please try again."),
   /** Honeypot — must remain empty. Real users never see this field. */
   website: z.string().max(0).optional().or(z.literal("")),
-});
+}).refine(
+  (data) => !["Phone call", "WhatsApp"].includes(data.contactMethod ?? "") || (data.phone ?? "").replace(/\D/g, "").length >= 8,
+  { path: ["phone"], message: "Add a phone number so we can call or message you." },
+);
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
@@ -51,4 +72,11 @@ export type ContactInput = z.infer<typeof contactSchema>;
 export type ContactFields = Pick<
   ContactInput,
   "name" | "email" | "company" | "projectType" | "message"
->;
+> & {
+  services?: string[];
+  budget?: string;
+  timeline?: string;
+  contactMethod?: string;
+  phone?: string;
+  bestTime?: string;
+};

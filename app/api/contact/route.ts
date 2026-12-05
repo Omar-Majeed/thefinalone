@@ -79,6 +79,12 @@ export async function POST(req: Request) {
     company: data.company ?? "",
     projectType: data.projectType,
     message: data.message,
+    services: data.services,
+    budget: data.budget,
+    timeline: data.timeline,
+    contactMethod: data.contactMethod,
+    phone: data.phone,
+    bestTime: data.bestTime,
   });
 
   // 7) Send both emails.
@@ -94,8 +100,10 @@ export async function POST(req: Request) {
 
   try {
     await track("lead_submitted", {
-      source: "contact_form",
+      source: fields.budget ? "contact_wizard" : "contact_form",
       projectType: fields.projectType,
+      budget: fields.budget ?? "",
+      timeline: fields.timeline ?? "",
     });
   } catch (error) {
     console.error("[contact] Analytics track failed (non-fatal):", error);

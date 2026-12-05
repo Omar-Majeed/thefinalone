@@ -70,6 +70,12 @@ export async function sendContactEmails(
       projectType: fields.projectType,
       message: fields.message,
       submittedAt,
+      services: fields.services,
+      budget: fields.budget,
+      timeline: fields.timeline,
+      contactMethod: fields.contactMethod,
+      phone: fields.phone,
+      bestTime: fields.bestTime,
     }),
   });
 
@@ -86,7 +92,7 @@ export async function sendContactEmails(
     subject: "We've Received Your Inquiry | Axenity",
     react: ClientConfirmation({
       name: fields.name,
-      projectType: fields.projectType,
+      projectType: fields.services?.length ? fields.services.join(", ") : fields.projectType,
     }),
   });
 
