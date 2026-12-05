@@ -1,0 +1,65 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.glow {
+  opacity: 0;
+}
+
+.lift {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rise {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: glow 4.8s ease-out infinite;
+  }
+
+  .float {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .rise {
+    transform: scaleY(0.05);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .grown .rise {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes glow {
+  0%,
+  10% {
+    opacity: 0;
+  }
+
+  22% {
+    opacity: 0.9;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}

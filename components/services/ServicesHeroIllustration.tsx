@@ -7,101 +7,20 @@ import styles from "./ServicesHeroIllustration.module.css";
  * crisp at any size and needs no image request. Motion is CSS only.
  */
 
-type Point = readonly [x: number, y: number, z?: number];
-type Faces = { top: string; left: string; right: string };
-
-const UNIT = 50;
-
-/** Projects a point in the scene onto the flat SVG canvas. */
-function project([x, y, z = 0]: Point) {
-  return {
-    x: ((x - y) * 0.866 * UNIT).toFixed(1),
-    y: (((x + y) * 0.5 - z) * UNIT).toFixed(1),
-  };
-}
-
-const TILE: Faces = { top: "#ffffff", left: "#dde8db", right: "#c9d9c6" };
-const NAVY: Faces = { top: "#2b3a52", left: "#1b2638", right: "#131c2b" };
-const GREEN: Faces = { top: "#7fd070", left: "#5abb4a", right: "#48953b" };
-const PALE: Faces = { top: "#eef6ec", left: "#d5e6d1", right: "#bfd6ba" };
-const GLOW = "#c6f7ba";
-
-type Animated = { className?: string; delay?: number };
-
-const delayStyle = (delay?: number) =>
-  delay === undefined ? undefined : { animationDelay: `${delay}s` };
-
-function Poly({ points, fill, className, delay }: Animated & { points: Point[]; fill: string }) {
-  return (
-    <polygon
-      points={points
-        .map(project)
-        .map((p) => `${p.x},${p.y}`)
-        .join(" ")}
-      fill={fill}
-      className={className}
-      style={delayStyle(delay)}
-    />
-  );
-}
-
-function Line({ from, to, className, delay }: Animated & { from: Point; to: Point }) {
-  const a = project(from);
-  const b = project(to);
-  return (
-    <line
-      x1={a.x}
-      y1={a.y}
-      x2={b.x}
-      y2={b.y}
-      pathLength={100}
-      className={className}
-      style={delayStyle(delay)}
-    />
-  );
-}
-
-/** Flat rectangle lying on a surface at height z. */
-const flat = (x1: number, x2: number, y1: number, y2: number, z: number): Point[] => [
-  [x1, y1, z],
-  [x2, y1, z],
-  [x2, y2, z],
-  [x1, y2, z],
-];
-
-/** Upright rectangle on a plane facing lower right. */
-const facingRight = (x: number, y1: number, y2: number, z1: number, z2: number): Point[] => [
-  [x, y1, z1],
-  [x, y2, z1],
-  [x, y2, z2],
-  [x, y1, z2],
-];
-
-/** Upright rectangle on a plane facing lower left. */
-const facingLeft = (y: number, x1: number, x2: number, z1: number, z2: number): Point[] => [
-  [x1, y, z1],
-  [x2, y, z1],
-  [x2, y, z2],
-  [x1, y, z2],
-];
-
-function Box({
-  at: [x, y, z],
-  size: [w, d, h],
-  faces,
-}: {
-  at: [number, number, number];
-  size: [number, number, number];
-  faces: Faces;
-}) {
-  return (
-    <>
-      <Poly fill={faces.left} points={facingLeft(y + d, x, x + w, z, z + h)} />
-      <Poly fill={faces.right} points={facingRight(x + w, y, y + d, z, z + h)} />
-      <Poly fill={faces.top} points={flat(x, x + w, y, y + d, z + h)} />
-    </>
-  );
-}
+import {
+  Box,
+  flat,
+  facingLeft,
+  facingRight,
+  GLOW,
+  GREEN,
+  Line,
+  NAVY,
+  PALE,
+  Poly,
+  TILE,
+  type Point,
+} from "@/components/ui/iso";
 
 const BASE = 0.22; // tile thickness: everything on a tile starts at this height
 
