@@ -1,5 +1,23 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/constants/site";
+import type { ServiceContent } from "@/constants/service-content";
+
+export function serviceMetadata(path: string, content: Pick<ServiceContent, "title" | "description">): Metadata {
+  const title = `${content.title} — ${SITE_CONFIG.name}`;
+  return {
+    title: content.title,
+    description: content.description,
+    alternates: canonical(path),
+    openGraph: {
+      type: "website",
+      siteName: SITE_CONFIG.name,
+      title,
+      description: content.description,
+      url: `${SITE_CONFIG.url}${path}`,
+    },
+    twitter: { card: "summary_large_image", title, description: content.description },
+  };
+}
 
 /**
  * Absolute canonical URL for a given path.

@@ -2,39 +2,39 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ServiceSchema } from "@/components/ServiceSchema";
-import { canonical } from "@/lib/seo";
-import { HeroSection }     from "@/components/services/digital-marketing/HeroSection";
-import { ServicesTabs }    from "@/components/services/digital-marketing/ServicesTabs";
-import { BentoChannels }   from "@/components/services/digital-marketing/BentoChannels";
-import { ProcessStepper }  from "@/components/services/digital-marketing/ProcessStepper";
-import { ResultsSection }  from "@/components/services/digital-marketing/ResultsSection";
-import { WhyChooseUs }     from "@/components/services/digital-marketing/WhyChooseUs";
-import { FinalCTA }        from "@/components/services/digital-marketing/FinalCTA";
+import { ClosingCta } from "@/components/ui/ClosingCta";
+import { serviceMetadata } from "@/lib/seo";
+import { SERVICE_CONTENT } from "@/constants/service-content";
+import { Channels, DmFaq, DmHero, Fixes, Leaks, Pilot } from "@/components/services/digital-marketing/DmSections";
+import { AUDIT_HREF } from "@/components/services/digital-marketing/shared";
 
-export const metadata: Metadata = {
-  title: "Digital Marketing Services",
-  description:
-    "Full-funnel digital marketing — paid ads, social media, email, content strategy, and analytics — engineered to generate qualified demand and compound returns.",
-  alternates: canonical("/services/digital-marketing"),
-};
+const content = SERVICE_CONTENT["digital-marketing"];
+
+export const metadata: Metadata = serviceMetadata("/services/digital-marketing", content);
 
 export default function DigitalMarketingPage() {
   return (
     <main className="bg-background text-foreground">
       <Breadcrumb path="/services/digital-marketing" />
       <ServiceSchema
-        name="Digital Marketing Services"
+        name={content.title}
         serviceType="Digital Marketing"
-        description="Full-funnel digital marketing — paid ads, social media, email, content strategy, and analytics — engineered to generate qualified demand and compound returns."
+        description={content.description}
         path="/services/digital-marketing"
       />
-      <HeroSection />
-      <ServicesTabs />
-      <BentoChannels />
-      <ProcessStepper />
-      <ResultsSection />
-      <WhyChooseUs />
-      <FinalCTA />
+      <DmHero />
+      <Leaks />
+      <Fixes />
+      <Channels />
+      <Pilot />
+      <DmFaq questions={content.questions} />
+      <ClosingCta
+        title="Start with a free marketing audit"
+        href={AUDIT_HREF}
+        label="Get a free audit"
+      >
+        We review your ads, website and tracking, then show you where the next enquiry should come from. No obligation.
+      </ClosingCta>
       <Footer />
     </main>
   );

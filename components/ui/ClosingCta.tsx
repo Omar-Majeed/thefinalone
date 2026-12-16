@@ -8,10 +8,14 @@ export function ClosingCta({
   title,
   children,
   className,
+  href = "/contact",
+  label = "Let's Talk",
 }: {
   title: string;
   children: React.ReactNode;
   className?: string;
+  href?: string;
+  label?: string;
 }) {
   return (
     <section
@@ -22,8 +26,8 @@ export function ClosingCta({
         <SectionHeading title={title} className="[&>p]:mx-auto [&>p]:text-balance">
           {children}
         </SectionHeading>
-        <SolidLink href="/contact" className="px-7 py-3.5 sm:text-base">
-          Let&apos;s Talk
+        <SolidLink href={href} className="px-7 py-3.5 sm:text-base">
+          {label}
           <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden />
         </SolidLink>
       </div>

@@ -76,6 +76,18 @@ const EMPTY: Draft = {
   bestTime: "",
 };
 
+/** Service page slugs that can pre-select a service on the form. */
+const SERVICE_FROM_PARAM: Record<string, (typeof PROJECT_TYPES)[number]> = {
+  "web-development": "Web Development",
+  "mobile-app-development": "Mobile App Development",
+  "backend-api-development": "Backend & API Development",
+  seo: "SEO",
+  "digital-marketing": "Digital Marketing",
+  "ui-ux-design": "UI/UX Design",
+  "ai-integration": "AI Integration",
+  "web-scraping": "Web Scraping",
+};
+
 const STORAGE_KEY = "axenity-enquiry-draft";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type Errors = Partial<Record<keyof Draft, string>>;
@@ -124,6 +136,10 @@ export function EnquiryWizard() {
         setDraft({ ...EMPTY, ...rest });
         setStep(Math.min(savedStep, LAST));
         setRestored(true);
+      } else {
+        // Arriving from a service page (/contact?service=digital-marketing) ticks that service.
+        const fromPage = SERVICE_FROM_PARAM[new URLSearchParams(window.location.search).get("service") ?? ""];
+        if (fromPage) setDraft({ ...EMPTY, services: [fromPage] });
       }
     } catch {
       /* storage unavailable: start fresh */
