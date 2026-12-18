@@ -38,7 +38,7 @@ export function sanitizeMultiline(value: string): string {
 
 /** Sanitize every field that ends up inside an outgoing email. */
 export function sanitizeContactFields(fields: ContactFields): ContactFields {
-  return {
+  const cleaned: ContactFields = {
     name: sanitizeText(fields.name),
     email: sanitizeText(fields.email),
     company: fields.company ? sanitizeText(fields.company) : "",
@@ -51,4 +51,8 @@ export function sanitizeContactFields(fields: ContactFields): ContactFields {
     phone: fields.phone ? sanitizeText(fields.phone) : undefined,
     bestTime: fields.bestTime ? sanitizeText(fields.bestTime) : undefined,
   };
+  for (const key of Object.keys(cleaned) as (keyof ContactFields)[]) {
+    if (cleaned[key] === undefined) delete cleaned[key];
+  }
+  return cleaned;
 }

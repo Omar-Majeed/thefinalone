@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "@/styles/globals.css";
-import { Navbar } from "@/components/Navbar";
+import { SiteChrome } from "@/components/SiteChrome";
 import { SITE_CONFIG } from "@/constants/site";
 import { FOOTER_CONTACT } from "@/constants/footer";
-import CookiePreferences from "@/components/cookies/CookiePreferences";
-import ChatWidget from "@/components/chat/ChatWidget";
-import { Analytics } from "@vercel/analytics/next";
 
 /**
  * Site-wide JSON-LD. Two @graph nodes:
@@ -132,11 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={inter.variable}>
-        <Navbar />
-        {children}
-        <CookiePreferences />
-        <ChatWidget />
-        <Analytics />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

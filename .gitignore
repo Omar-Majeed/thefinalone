@@ -5,6 +5,8 @@
 
 # testing
 /coverage
+/audit/game/
+/.game-preview/
 
 # next.js
 /.next/
